@@ -117,3 +117,18 @@ SELECT
     DATEPART (MONTH, AppointmentDateTime) AS AppointmentMonth,
     FORMAT(AppointmentDateTime, 'yyyyMM') AS AppointmentYearMonth
 FROM Appointments;
+
+-- Q18. Analyse patient registrations by weekday
+
+-- Retrieve the weekday name and the number of patients registered on each weekday. Group the results by weekday.
+
+USE HospitalDB;
+
+SELECT
+    DATENAME (WEEKDAY, RegistrationDate) AS weekday_name,
+    COUNT(PatientID) AS total_patients
+FROM Patients
+GROUP BY
+    DATENAME (WEEKDAY, RegistrationDate),
+    DATEPART (WEEKDAY, RegistrationDate)
+ORDER BY DATEPART (WEEKDAY, RegistrationDate);
