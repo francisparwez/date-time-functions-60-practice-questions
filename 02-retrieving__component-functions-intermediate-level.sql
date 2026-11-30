@@ -132,3 +132,37 @@ GROUP BY
     DATENAME (WEEKDAY, RegistrationDate),
     DATEPART (WEEKDAY, RegistrationDate)
 ORDER BY DATEPART (WEEKDAY, RegistrationDate);
+
+-- Q19. Identify doctors who joined during the second half of the year
+
+-- Retrieve doctors whose JoiningDate falls between July and December, displaying their names, joining dates, and joining month names.
+
+USE HospitalDB;
+GO
+
+-- METHOD 1 - USING DATEPART
+
+SELECT
+    DoctorID,
+    DoctorName,
+    JoiningDate
+FROM Doctors
+WHERE
+    DATEPART (MONTH, JoiningDate) BETWEEN 7 AND 12;
+
+-- METHOD 2 - USING DATENAME
+
+SELECT
+    DoctorID,
+    DoctorName,
+    JoiningDate
+FROM Doctors
+WHERE
+    DATENAME (MONTH, JoiningDate) IN (
+        'July',
+        'August',
+        'September',
+        'October',
+        'November',
+        'December'
+    );

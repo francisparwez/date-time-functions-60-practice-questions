@@ -74,7 +74,7 @@ The first PDF contains the database walkthrough and initial guided exercises; th
 
 ## Completed Implementations
 
-The `01-retrieving__component-functions-beginner-level.sql` file contains the first ten beginner exercises from Module 1. The `02-retrieving__component-functions-intermediate-level.sql` file contains the first seven intermediate exercises (Q11–Q17):
+The `01-retrieving__component-functions-beginner-level.sql` file contains the first ten beginner exercises from Module 1. The `02-retrieving__component-functions-intermediate-level.sql` file contains the first nine intermediate exercises (Q11–Q19):
 
 | Question | Objective                                                                                                                    | Implementation                                                                                                                                                                                               |
 | -------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -96,8 +96,9 @@ The `01-retrieving__component-functions-beginner-level.sql` file contains the fi
 | **Q16**  | Retrieve each patient's ID, name, date of birth, and calendar birth quarter.                                                 | Uses `CONCAT()` to display the patient's full name and combines `DATEPART(QUARTER, ...)` with `CONCAT()` to label the birth quarter Q1–Q4.                                                                   |
 | **Q17**  | Retrieve each appointment's ID and timestamp, separate year and month components, and a combined year-month reporting value. | Uses `DATEPART(YEAR, ...)` and `DATEPART(MONTH, ...)` for the separate components, and `FORMAT(..., 'yyyyMM')` to produce the combined year-month string (e.g., `202501`).                                   |
 | **Q18**  | Retrieve the number of patient registrations for each weekday.                                                               | Uses `DATENAME(WEEKDAY, ...)` to display weekday names, `COUNT(PatientID)` to count registrations, groups by `DATENAME(WEEKDAY, ...)` and `DATEPART(WEEKDAY, ...)`, and orders by the numeric weekday value. |
+| **Q19**  | Retrieve doctors who joined between July and December, including their IDs, names, and joining dates.                        | Provides two alternative filters: `DATEPART(MONTH, ...) BETWEEN 7 AND 12` and `DATENAME(MONTH, ...) IN (...)` for July–December. Both queries return `DoctorID`, `DoctorName`, and `JoiningDate`.            |
 
-**Progress:** Module 1 Questions 1–10 (Beginner) and Questions 11–18 (Intermediate) have been implemented. Questions 19–20 and Modules 2–3 remain to be completed.
+**Progress:** Module 1 Questions 1–10 (Beginner) and Questions 11–19 (Intermediate) have been implemented. Question 20 and Modules 2–3 remain to be completed.
 
 ## Getting Started
 
@@ -116,17 +117,17 @@ The `01-retrieving__component-functions-beginner-level.sql` file contains the fi
    ```
 
 4. Open `60 Date & Time Functions PRACTICE QUESTIONS 02.pdf` and work through the exercises in numerical order.
-5. Write and execute your solutions in the corresponding `.sql` files. The completed Q1–Q10 queries are in `01-retrieving__component-functions-beginner-level.sql`, and Q11–Q18 are in `02-retrieving__component-functions-intermediate-level.sql`.
+5. Write and execute your solutions in the corresponding `.sql` files. The completed Q1–Q10 queries are in `01-retrieving__component-functions-beginner-level.sql`, and Q11–Q19 are in `02-retrieving__component-functions-intermediate-level.sql`.
 
 > **Note:** `CURRENT_TIMESTAMP` returns the current SQL Server system date and time. `SYSDATETIME()` returns a higher-precision local timestamp, while `SYSUTCDATETIME()` returns a higher-precision UTC timestamp. Questions using current-time functions produce results relative to the SQL Server system clock. Date parsing, weekday names, and `ISDATE()` results may depend on session language and date-format settings. Time-zone questions state assumptions about the source timestamps.
 
 ## Progress Tracker
 
-- [ ] **Module 1:** Retrieving and Component Functions (Q1–Q20; Q1–Q10 beginner and Q11–Q18 intermediate implemented)
+- [ ] **Module 1:** Retrieving and Component Functions (Q1–Q20; Q1–Q10 beginner and Q11–Q19 intermediate implemented)
 - [ ] **Module 2:** Math and Modification Functions (Q21–Q40)
 - [ ] **Module 3:** Formatting, Conversions, and Advanced Logic (Q41–Q60)
 
-**Current status:** Database schema and sample data prepared; Module 1 beginner Questions 1–10 implemented in `01-retrieving__component-functions-beginner-level.sql`, and intermediate Questions 11–18 implemented in `02-retrieving__component-functions-intermediate-level.sql`. Remaining SQL solutions will be added progressively.
+**Current status:** Database schema and sample data prepared; Module 1 beginner Questions 1–10 implemented in `01-retrieving__component-functions-beginner-level.sql`, and intermediate Questions 11–19 implemented in `02-retrieving__component-functions-intermediate-level.sql`. Remaining SQL solutions will be added progressively.
 
 ## Project Purpose
 
