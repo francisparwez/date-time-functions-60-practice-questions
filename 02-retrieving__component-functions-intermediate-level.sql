@@ -166,3 +166,23 @@ WHERE
         'November',
         'December'
     );
+
+--Q20. Analyse appointment distribution by year and quarter
+
+--Generate a report showing the number of appointments for each combination of calendar year and quarter. Display the year, quarter, and total appointment count.
+
+USE HospitalDB;
+GO
+
+SELECT
+    DATEPART (YEAR, AppointmentDateTime) AS CalendarYear,
+    CONCAT(
+        'Q',
+        DATEPART (QUARTER, AppointmentDateTime)
+    ) AS CalendarQuarter,
+    COUNT(*) AS TotalAppointments
+FROM Appointments
+GROUP BY
+    DATEPART (YEAR, AppointmentDateTime),
+    DATEPART (QUARTER, AppointmentDateTime)
+ORDER BY DATEPART (YEAR, AppointmentDateTime), DATEPART (QUARTER, AppointmentDateTime);
