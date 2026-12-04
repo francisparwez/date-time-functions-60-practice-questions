@@ -18,3 +18,21 @@ SELECT
         ELSE 0
     END AS AgeInYears
 FROM Patients;
+
+-- Q22. Calculate the number of days since patient registration
+
+-- Retrieve each patient's ID, name, registration date, and the number of days elapsed since registration.
+
+USE HospitalDB;
+GO
+
+SELECT
+    PatientID,
+    CONCAT(FirstName, ' ', LastName) AS PatientName,
+    RegistrationDate,
+    DATEDIFF(
+        DAY,
+        RegistrationDate,
+        GETDATE ()
+    ) AS DaysSinceRegistration
+FROM Patients;
