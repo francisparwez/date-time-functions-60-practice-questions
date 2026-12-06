@@ -36,3 +36,20 @@ SELECT
         GETDATE ()
     ) AS DaysSinceRegistration
 FROM Patients;
+
+-- Q23. Calculate the number of days until an appointment
+
+-- Retrieve the appointment ID, appointment date, and the number of days remaining until each appointment from the current date.
+
+USE HospitalDB;
+GO
+
+SELECT
+    AppointmentID,
+    AppointmentDateTime,
+    DATEDIFF(
+        DAY,
+        CAST(GETDATE () AS DATE),
+        CAST(AppointmentDateTime AS DATE)
+    ) AS DaysUntilAppointment
+FROM Appointments;
