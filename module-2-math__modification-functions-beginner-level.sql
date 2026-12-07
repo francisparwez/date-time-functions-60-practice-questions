@@ -53,3 +53,24 @@ SELECT
         CAST(AppointmentDateTime AS DATE)
     ) AS DaysUntilAppointment
 FROM Appointments;
+
+-- Q24. Calculate the number of years doctors have worked at the hospital
+
+-- Retrieve each doctor's ID, name, joining date, and years of service.
+
+USE HospitalDB;
+GO
+
+SELECT
+    DoctorID,
+    DoctorName,
+    JoiningDate,
+    DATEDIFF(YEAR, JoiningDate, GETDATE ()) - CASE
+        WHEN MONTH(JoiningDate) > MONTH(GETDATE ())
+        OR (
+            MONTH(JoiningDate) = MONTH(GETDATE ())
+            AND DAY(JoiningDate) > DAY(GETDATE ())
+        ) THEN 1
+        ELSE 0
+    END AS YearsOfService
+FROM Doctors;
