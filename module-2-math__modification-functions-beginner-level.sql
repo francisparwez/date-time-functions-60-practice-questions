@@ -60,7 +60,6 @@ FROM Appointments;
 
 USE HospitalDB;
 GO
-
 SELECT
     DoctorID,
     DoctorName,
@@ -74,3 +73,15 @@ SELECT
         ELSE 0
     END AS YearsOfService
 FROM Doctors;
+
+-- Q25. Add 30 days to each appointment date
+
+-- Retrieve each appointment's ID and original appointment date, alongside a calculated date representing 30 days after the appointment
+
+USE HospitalDB;
+
+SELECT
+    AppointmentID,
+    AppointmentDateTime,
+    DATEADD (DAY, 30, AppointmentDateTime) AS NewAppointmentDate
+FROM Appointments;

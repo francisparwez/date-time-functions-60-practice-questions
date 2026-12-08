@@ -70,7 +70,7 @@ module-3-formatting__conversions-advanced-logic.sql
 
 ## Completed Implementations
 
-The `module-1-retrieving__component-functions-beginner-level.sql` file contains the first ten beginner exercises from Module 1. The `module-1-retrieving__component-functions-intermediate-level.sql` file contains all ten intermediate exercises (Q11–Q20). The `module-2-math__modification-functions-beginner-level.sql` file contains the first four beginner exercises from Module 2 (Q21–Q24):
+The `module-1-retrieving__component-functions-beginner-level.sql` file contains the first ten beginner exercises from Module 1. The `module-1-retrieving__component-functions-intermediate-level.sql` file contains all ten intermediate exercises (Q11–Q20). The `module-2-math__modification-functions-beginner-level.sql` file contains the first five beginner exercises from Module 2 (Q21–Q25):
 
 | Question | Objective                                                                                                                    | Implementation                                                                                                                                                                                                                                                                 |
 | -------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -98,8 +98,9 @@ The `module-1-retrieving__component-functions-beginner-level.sql` file contains 
 | **Q22**  | Retrieve each patient's ID, name, registration date, and the number of days elapsed since registration.                      | Uses `DATEDIFF(DAY, ...)` with `GETDATE()` to calculate the number of calendar-day boundaries crossed since each patient's `RegistrationDate`.                                                                                                                                 |
 | **Q23**  | Retrieve each appointment's ID, appointment date, and the number of days remaining until each appointment.                   | Uses `DATEDIFF(DAY, ...)` to calculate the difference between the current date and appointment date, with `CAST(... AS DATE)` removing the time portions from both values.                                                                                                     |
 | **Q24**  | Retrieve each doctor's ID, name, joining date, and completed years of service.                                               | Uses `DATEDIFF(YEAR, ...)` to calculate the year difference and `GETDATE()`, `MONTH()`, and `DAY()` with `CASE` to subtract one when the doctor's work anniversary has not yet occurred this year.                                                                             |
+| **Q25**  | Retrieve each appointment's ID, original appointment timestamp, and the timestamp 30 days later.                             | Uses `DATEADD(DAY, 30, AppointmentDateTime)` to add 30 days to each appointment timestamp, preserving its time component.                                                                                                                                                      |
 
-**Progress:** Module 1 Questions 1–10 (Beginner) and Questions 11–20 (Intermediate) have been implemented. Module 2 Beginner Questions 21–24 have also been completed. Module 2 Questions 25–40 and Module 3 remain to be completed.
+**Progress:** Module 1 Questions 1–10 (Beginner) and Questions 11–20 (Intermediate) have been implemented. Module 2 Beginner Questions 21–25 have also been completed. Module 2 Questions 26–40 and Module 3 remain to be completed.
 
 ## Getting Started
 
@@ -118,17 +119,17 @@ The `module-1-retrieving__component-functions-beginner-level.sql` file contains 
    ```
 
 4. Work through the practice questions in numerical order, using the question descriptions in the SQL files as your guide.
-5. Write and execute your solutions in the corresponding `.sql` files. Module 1 Q1–Q10 are in `module-1-retrieving__component-functions-beginner-level.sql`, Q11–Q20 are in `module-1-retrieving__component-functions-intermediate-level.sql`, and Module 2 Q21–Q24 are in `module-2-math__modification-functions-beginner-level.sql`.
+5. Write and execute your solutions in the corresponding `.sql` files. Module 1 Q1–Q10 are in `module-1-retrieving__component-functions-beginner-level.sql`, Q11–Q20 are in `module-1-retrieving__component-functions-intermediate-level.sql`, and Module 2 Q21–Q25 are in `module-2-math__modification-functions-beginner-level.sql`.
 
 > **Note:** `CURRENT_TIMESTAMP` returns the current SQL Server system date and time. `SYSDATETIME()` returns a higher-precision local timestamp, while `SYSUTCDATETIME()` returns a higher-precision UTC timestamp. Questions using current-time functions produce results relative to the SQL Server system clock. Date parsing, weekday names, and `ISDATE()` results may depend on session language and date-format settings. Time-zone questions state assumptions about the source timestamps.
 
 ## Progress Tracker
 
 - [ ] **Module 1:** Retrieving and Component Functions (Q1–Q20; Q1–Q10 beginner and Q11–Q20 intermediate implemented)
-- [ ] **Module 2:** Math and Modification Functions (Q21–Q40; Q21–Q24 beginner implemented)
+- [ ] **Module 2:** Math and Modification Functions (Q21–Q40; Q21–Q25 beginner implemented)
 - [ ] **Module 3:** Formatting, Conversions, and Advanced Logic (Q41–Q60)
 
-**Current status:** Database schema and sample data prepared in `module-0-hospital-database-setup.sql`; Module 1 beginner Questions 1–10 implemented in `module-1-retrieving__component-functions-beginner-level.sql`, and intermediate Questions 11–20 implemented in `module-1-retrieving__component-functions-intermediate-level.sql`. Module 2 beginner Questions 21–24 are implemented in `module-2-math__modification-functions-beginner-level.sql`. Remaining SQL solutions will be added progressively.
+**Current status:** Database schema and sample data prepared in `module-0-hospital-database-setup.sql`; Module 1 beginner Questions 1–10 implemented in `module-1-retrieving__component-functions-beginner-level.sql`, and intermediate Questions 11–20 implemented in `module-1-retrieving__component-functions-intermediate-level.sql`. Module 2 beginner Questions 21–25 are implemented in `module-2-math__modification-functions-beginner-level.sql`. Remaining SQL solutions will be added progressively.
 
 ## Project Purpose
 
