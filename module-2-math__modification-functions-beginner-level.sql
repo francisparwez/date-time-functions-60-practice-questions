@@ -85,3 +85,15 @@ SELECT
     AppointmentDateTime,
     DATEADD (DAY, 30, AppointmentDateTime) AS NewAppointmentDate
 FROM Appointments;
+
+-- Q26. Calculate the expected payment deadline
+
+-- The hospital allows patients 15 days to settle their bills. Retrieve each bill's ID, bill date, and calculated payment deadline.
+
+USE HospitalDB;
+
+SELECT
+    BillID,
+    BillDate,
+    DATEADD (DAY, 15, BillDate) AS PaymentDeadline
+FROM Billing;
