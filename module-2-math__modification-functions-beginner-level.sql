@@ -97,3 +97,15 @@ SELECT
     BillDate,
     DATEADD (DAY, 15, BillDate) AS PaymentDeadline
 FROM Billing;
+
+-- Q27. Identify the last day of each billing month
+
+-- Retrieve each bill's ID, bill date, and the last calendar date of the month in which the bill was generated.
+
+USE HospitalDB;
+
+SELECT
+    BillID,
+    BillDate,
+    EOMONTH (BillDate) AS LastDayOfBillingMonth
+FROM Billing;
