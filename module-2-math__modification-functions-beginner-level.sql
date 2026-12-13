@@ -79,6 +79,7 @@ FROM Doctors;
 -- Retrieve each appointment's ID and original appointment date, alongside a calculated date representing 30 days after the appointment
 
 USE HospitalDB;
+GO
 
 SELECT
     AppointmentID,
@@ -91,6 +92,7 @@ FROM Appointments;
 -- The hospital allows patients 15 days to settle their bills. Retrieve each bill's ID, bill date, and calculated payment deadline.
 
 USE HospitalDB;
+GO
 
 SELECT
     BillID,
@@ -103,9 +105,28 @@ FROM Billing;
 -- Retrieve each bill's ID, bill date, and the last calendar date of the month in which the bill was generated.
 
 USE HospitalDB;
+GO
 
 SELECT
     BillID,
     BillDate,
     EOMONTH (BillDate) AS LastDayOfBillingMonth
 FROM Billing;
+
+-- Q28. Calculate the number of months since patient registration
+
+-- Retrieve each patient's ID, name, registration date, and the number of months elapsed since registration.
+
+USE HospitalDB;
+GO
+
+SELECT
+    PatientID,
+    CONCAT(FirstName, ' ', LastName) AS PatientName,
+    RegistrationDate,
+    DATEDIFF(
+        MONTH,
+        RegistrationDate,
+        GETDATE ()
+    ) AS MonthsSinceRegistration
+FROM Patients;
