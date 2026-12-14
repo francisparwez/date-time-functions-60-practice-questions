@@ -130,3 +130,22 @@ SELECT
         GETDATE ()
     ) AS MonthsSinceRegistration
 FROM Patients;
+
+-- Q29. Validate date values using ISDATE
+-- The hospital receives date information from external systems. Write a query using ISDATE()
+-- to evaluate the validity of the following date values:
+--     '2025-04-15'
+--     '2025-02-30'
+--     '15/04/2025'
+--     '2025-12-31'
+--     'Hello World'
+-- Display each input value and its validity result.
+
+SELECT DateValue, ISDATE (DateValue) AS IsValidDate
+FROM (
+        VALUES ('2025-04-15'), ('2025-02-30'), ('15/04/2025'), (
+                CAST(
+                    TRY_CONVERT (DATE, '15/04/2025', 103) AS VARCHAR
+                )
+            ), ('2025-12-31'), ('Hello World')
+    ) AS DateValidation (DateValue);
