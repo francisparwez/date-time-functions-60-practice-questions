@@ -141,6 +141,9 @@ FROM Patients;
 --     'Hello World'
 -- Display each input value and its validity result.
 
+USE HospitalDB;
+GO
+
 SELECT DateValue, ISDATE (DateValue) AS IsValidDate
 FROM (
         VALUES ('2025-04-15'), ('2025-02-30'), ('15/04/2025'), (
@@ -149,3 +152,16 @@ FROM (
                 )
             ), ('2025-12-31'), ('Hello World')
     ) AS DateValidation (DateValue);
+
+-- Q30. Subtract one year from appointment dates
+
+-- Retrieve each appointment's ID and original appointment date, alongside a calculated date representing exactly one year before the appointment.
+
+USE HospitalDB;
+GO
+
+SELECT
+    AppointmentID,
+    AppointmentDateTime,
+    DATEADD (YEAR, -1, AppointmentDateTime) AS OneYearEarlierDate
+FROM Appointments;
