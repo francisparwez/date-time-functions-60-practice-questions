@@ -19,3 +19,41 @@ SELECT
         ELSE 0
     END AS ExactAge
 FROM Patients;
+
+-- Q32. Calculate the exact time elapsed since an appointment was booked
+
+-- Retrieve the appointment ID, booking timestamp, and elapsed time since booking, expressed separately in days, hours, minutes, and seconds.
+
+USE HospitalDB;
+GO
+
+DECLARE @CurrentDateTime DATETIME2 = SYSDATETIME ();
+
+SELECT
+    AppointmentID,
+    BookingDateTime,
+    DATEDIFF_BIG (
+        SECOND,
+        BookingDateTime,
+        @CurrentDateTime
+    ) / 86400 AS ElapsedDays,
+    (
+        DATEDIFF_BIG (
+            SECOND,
+            BookingDateTime,
+            @CurrentDateTime
+        ) % 86400
+    ) / 3600 AS ElapsedHours,
+    (
+        DATEDIFF_BIG (
+            SECOND,
+            BookingDateTime,
+            @CurrentDateTime
+        ) % 3600
+    ) / 60 AS ElapsedMinutes,
+    DATEDIFF_BIG (
+        SECOND,
+        BookingDateTime,
+        @CurrentDateTime
+    ) % 60 AS ElapsedSeconds
+FROM Appointments;
