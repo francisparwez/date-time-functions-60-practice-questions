@@ -57,3 +57,18 @@ SELECT
         @CurrentDateTime
     ) % 60 AS ElapsedSeconds
 FROM Appointments;
+
+-- Q33. Calculate appointment waiting periods
+-- Calculate the number of days between BookingDateTime and AppointmentDateTime for every appointment. Display the appointment ID, booking date, appointment date, and waiting period.
+USE HospitalDB;
+
+SELECT
+    AppointmentID,
+    BookingDateTime,
+    AppointmentDateTime,
+    DATEDIFF(
+        DAY,
+        BookingDateTime,
+        AppointmentDateTime
+    ) AS WaitingPeriod
+FROM Appointments;
