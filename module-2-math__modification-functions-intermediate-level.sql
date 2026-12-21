@@ -72,3 +72,22 @@ SELECT
         AppointmentDateTime
     ) AS WaitingPeriod
 FROM Appointments;
+
+-- Q34. Identify overdue payments
+-- The hospital requires patients to pay their bills within 15 days of the bill date. Identify unpaid and pending bills whose payment deadlines have passed. Display the bill ID, bill date, payment deadline, payment status, and number of overdue days.
+USE HospitalDB;
+
+SELECT
+    BillID,
+    BillDate,
+    DATEADD (DAY, 15, BillDate) AS PaymentDeadline,
+    PaymentStatus,
+    DATEDIFF(
+        DAY,
+        DATEADD (DAY, 15, BillDate),
+        GETDATE ()
+    ) AS OverdueDays
+FROM Billing
+WHERE
+    PaymentStatus IN ('Unpaid', 'Pending')
+    AND GETDATE () > DATEADD (DAY, 15, BillDate);
