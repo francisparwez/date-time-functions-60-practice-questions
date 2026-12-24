@@ -71,7 +71,7 @@ module-3-formatting__conversions-advanced-logic.sql
 
 ## Completed Implementations
 
-The `module-1-retrieving__component-functions-beginner-level.sql` file contains the first ten beginner exercises from Module 1. The `module-1-retrieving__component-functions-intermediate-level.sql` file contains all ten intermediate exercises (Q11–Q20). The `module-2-math__modification-functions-beginner-level.sql` file contains all ten beginner exercises from Module 2 (Q21–Q30). The `module-2-math__modification-functions-intermediate-level.sql` file contains the first four intermediate exercises (Q31–Q34):
+The `module-1-retrieving__component-functions-beginner-level.sql` file contains the first ten beginner exercises from Module 1. The `module-1-retrieving__component-functions-intermediate-level.sql` file contains all ten intermediate exercises (Q11–Q20). The `module-2-math__modification-functions-beginner-level.sql` file contains all ten beginner exercises from Module 2 (Q21–Q30). The `module-2-math__modification-functions-intermediate-level.sql` file contains the first five intermediate exercises (Q31–Q35):
 
 | Question | Objective                                                                                                                        | Implementation                                                                                                                                                                                                                                                                                 |
 | -------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -109,8 +109,9 @@ The `module-1-retrieving__component-functions-beginner-level.sql` file contains 
 | **Q32**  | Retrieve each appointment's ID, booking timestamp, and elapsed time since booking in separate days, hours, minutes, and seconds. | Captures the current timestamp once in a `DATETIME2` variable using `SYSDATETIME()`. Uses `DATEDIFF_BIG(SECOND, ...)` to calculate elapsed seconds, integer division (`/`) to derive days, hours, and minutes, and the modulo operator (`%`) to obtain the remaining time components.          |
 | **Q33**  | Retrieve each appointment's ID, booking timestamp, appointment timestamp, and waiting period in days.                            | Uses `DATEDIFF(DAY, BookingDateTime, AppointmentDateTime)` to calculate the number of calendar-day boundaries crossed between booking and appointment timestamps, returning the result as `WaitingPeriod`.                                                                                     |
 | **Q34**  | Identify unpaid and pending bills whose 15-day payment deadline has passed, showing the bill details and number of overdue days. | Uses `DATEADD(DAY, 15, BillDate)` to calculate `PaymentDeadline`, filters for `Unpaid` and `Pending` bills with `PaymentStatus IN (...)`, and uses `DATEDIFF(DAY, ...)` with `GETDATE()` to calculate `OverdueDays`.                                                                           |
+| **Q35**  | Retrieve each bill's ID, bill date, last day of its billing month, and the number of calendar days remaining until month-end.    | Uses `EOMONTH(BillDate)` to return the month's final calendar date as `EndOfMonth`, then uses `DATEDIFF(DAY, BillDate, EOMONTH(BillDate))` to calculate `RemainingDays`.                                                                                                                       |
 
-**Progress:** Module 1 Questions 1–10 (Beginner) and Questions 11–20 (Intermediate) have been implemented. All ten Module 2 Beginner Questions (Q21–Q30) and the first four Module 2 Intermediate Questions (Q31–Q34) have been completed. Module 2 Intermediate Questions 35–40 and Module 3 remain to be completed.
+**Progress:** Module 1 Questions 1–10 (Beginner) and Questions 11–20 (Intermediate) have been implemented. All ten Module 2 Beginner Questions (Q21–Q30) and the first five Module 2 Intermediate Questions (Q31–Q35) have been completed. Module 2 Intermediate Questions 36–40 and Module 3 remain to be completed.
 
 ## Getting Started
 
@@ -129,17 +130,17 @@ The `module-1-retrieving__component-functions-beginner-level.sql` file contains 
    ```
 
 4. Work through the practice questions in numerical order, using the question descriptions in the SQL files as your guide.
-5. Write and execute your solutions in the corresponding `.sql` files. Module 1 Q1–Q10 are in `module-1-retrieving__component-functions-beginner-level.sql`, Q11–Q20 are in `module-1-retrieving__component-functions-intermediate-level.sql`, Module 2 Q21–Q30 are in `module-2-math__modification-functions-beginner-level.sql`, and Q31–Q34 are in `module-2-math__modification-functions-intermediate-level.sql`.
+5. Write and execute your solutions in the corresponding `.sql` files. Module 1 Q1–Q10 are in `module-1-retrieving__component-functions-beginner-level.sql`, Q11–Q20 are in `module-1-retrieving__component-functions-intermediate-level.sql`, Module 2 Q21–Q30 are in `module-2-math__modification-functions-beginner-level.sql`, and Q31–Q35 are in `module-2-math__modification-functions-intermediate-level.sql`.
 
 > **Note:** `CURRENT_TIMESTAMP` returns the current SQL Server system date and time. `SYSDATETIME()` returns a higher-precision local timestamp, while `SYSUTCDATETIME()` returns a higher-precision UTC timestamp. Questions using current-time functions produce results relative to the SQL Server system clock. Date parsing, weekday names, and `ISDATE()` results may depend on session language and date-format settings. Time-zone questions state assumptions about the source timestamps.
 
 ## Progress Tracker
 
 - [ ] **Module 1:** Retrieving and Component Functions (Q1–Q20; Q1–Q10 beginner and Q11–Q20 intermediate implemented)
-- [ ] **Module 2:** Math and Modification Functions (Q21–Q40; Q21–Q30 beginner and Q31–Q34 intermediate implemented)
+- [ ] **Module 2:** Math and Modification Functions (Q21–Q40; Q21–Q30 beginner and Q31–Q35 intermediate implemented)
 - [ ] **Module 3:** Formatting, Conversions, and Advanced Logic (Q41–Q60)
 
-**Current status:** Database schema and sample data prepared in `module-0-hospital-database-setup.sql`; Module 1 beginner Questions 1–10 implemented in `module-1-retrieving__component-functions-beginner-level.sql`, and intermediate Questions 11–20 implemented in `module-1-retrieving__component-functions-intermediate-level.sql`. All Module 2 beginner Questions 21–30 are implemented in `module-2-math__modification-functions-beginner-level.sql`, and intermediate Questions 31–34 are implemented in `module-2-math__modification-functions-intermediate-level.sql`. Remaining SQL solutions will be added progressively.
+**Current status:** Database schema and sample data prepared in `module-0-hospital-database-setup.sql`; Module 1 beginner Questions 1–10 implemented in `module-1-retrieving__component-functions-beginner-level.sql`, and intermediate Questions 11–20 implemented in `module-1-retrieving__component-functions-intermediate-level.sql`. All Module 2 beginner Questions 21–30 are implemented in `module-2-math__modification-functions-beginner-level.sql`, and intermediate Questions 31–35 are implemented in `module-2-math__modification-functions-intermediate-level.sql`. Remaining SQL solutions will be added progressively.
 
 ## Project Purpose
 

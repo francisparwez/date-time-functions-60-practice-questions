@@ -91,3 +91,17 @@ FROM Billing
 WHERE
     PaymentStatus IN ('Unpaid', 'Pending')
     AND GETDATE () > DATEADD (DAY, 15, BillDate);
+
+-- Q35. Calculate the remaining days until the end of the billing month Retrieve each bill's ID, bill date, and the number of days remaining between its bill date and the last day of that month.
+USE HospitalDB;
+
+SELECT
+    BillID,
+    BillDate,
+    EOMONTH (BillDate) AS EndOfMonth,
+    DATEDIFF(
+        DAY,
+        BillDate,
+        EOMONTH (BillDate)
+    ) AS RemainingDays
+FROM Billing;
