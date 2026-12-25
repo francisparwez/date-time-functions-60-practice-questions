@@ -105,3 +105,18 @@ SELECT
         EOMONTH (BillDate)
     ) AS RemainingDays
 FROM Billing;
+
+-- Q36. Calculate monthly billing periods
+-- Create a report showing each bill's ID, bill date, the first day of its billing month, and the last day of its billing month.
+USE HospitalDB;
+
+SELECT
+    BillID,
+    BillDate,
+    DATEFROMPARTS (
+        YEAR(BillDate),
+        MONTH(BillDate),
+        1
+    ) AS FirstDayOfMonth,
+    EOMONTH (BillDate) AS LastDayOfMonth
+FROM Billing;
