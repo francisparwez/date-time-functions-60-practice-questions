@@ -120,3 +120,17 @@ SELECT
     ) AS FirstDayOfMonth,
     EOMONTH (BillDate) AS LastDayOfMonth
 FROM Billing;
+
+-- Q37. Calculate the hospital's monthly revenue reporting periods
+-- Generate a report showing the first and last dates of every calendar month represented in the Billing table. Display each reporting month only once.
+USE HospitalDB;
+
+SELECT DISTINCT
+    DATEFROMPARTS (
+        YEAR(BillDate),
+        MONTH(BillDate),
+        1
+    ) AS ReportingMonthStart,
+    EOMONTH (BillDate) AS ReportingMonthEnd
+FROM Billing
+ORDER BY ReportingMonthStart;
