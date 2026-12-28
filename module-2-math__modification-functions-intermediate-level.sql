@@ -134,3 +134,22 @@ SELECT DISTINCT
     EOMONTH (BillDate) AS ReportingMonthEnd
 FROM Billing
 ORDER BY ReportingMonthStart;
+
+-- Q38. Calculate the first day of the next month
+-- For every patient registration, retrieve the registration date and calculate the first day of the following calendar month.
+USE HospitalDB;
+
+SELECT
+    PatientID,
+    CONCAT(FirstName, ' ', LastName) AS PatientName,
+    RegistrationDate,
+    DATEADD (
+        MONTH,
+        1,
+        DATEFROMPARTS (
+            YEAR(RegistrationDate),
+            MONTH(RegistrationDate),
+            1
+        )
+    ) AS FirstDayOfNextMonth
+FROM Patients;
