@@ -153,3 +153,17 @@ SELECT
         )
     ) AS FirstDayOfNextMonth
 FROM Patients;
+
+-- Q39. Calculate doctor service anniversaries
+-- Retrieve each doctor's name and joining date, and calculate the date of their next work anniversary relative to the current date. If their anniversary has already passed this year, return next year's anniversary.
+USE HospitalDB;
+
+SELECT
+    DoctorName,
+    JoiningDate,
+    CASE
+		WHEN DATEADD(YEAR, DATEDIFF(YEAR, JoiningDate, GETDATE()), JoiningDate) < CAST(GETDATE() AS DATE)
+			THEN DATEADD(YEAR, DATEDIFF(YEAR, JoiningDate, GETDATE()) + 1, JoiningDate)
+		ELSE DATEADD(YEAR, DATEDIFF(YEAR, JoiningDate, GETDATE()), JoiningDate)
+	END AS NextAnniversary
+FROM Doctors;
