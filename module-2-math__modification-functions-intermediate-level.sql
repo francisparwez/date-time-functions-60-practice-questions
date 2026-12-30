@@ -165,5 +165,18 @@ SELECT
 		WHEN DATEADD(YEAR, DATEDIFF(YEAR, JoiningDate, GETDATE()), JoiningDate) < CAST(GETDATE() AS DATE)
 			THEN DATEADD(YEAR, DATEDIFF(YEAR, JoiningDate, GETDATE()) + 1, JoiningDate)
 		ELSE DATEADD(YEAR, DATEDIFF(YEAR, JoiningDate, GETDATE()), JoiningDate)
-	END AS NextAnniversary
-FROM Doctors;
+	END
+
+AS NextAnniversary FROM Doctors;
+
+-- Q40. Calculate the duration between billing and payment
+-- Retrieve each bill's ID, bill date, payment date, and the number of days taken to complete payment. For bills that have not been paid, display an appropriate NULL value rather than calculating a payment duration.
+
+USE HospitalDB;
+
+SELECT
+    BillID,
+    BillDate,
+    PaymentDate,
+    DATEDIFF(DAY, BillDate, PaymentDate) AS PaymentDuration
+FROM Billing;
